@@ -6,9 +6,12 @@ Terraform for the `PersonalWorkstationBackups` AWS account: a private, versioned
 - Pull requests run `plan`; pushes to `main` run `apply`.
 - State lives in `workstation-backups-tfstate-039042450063`.
 
-## Mounting on the workstation
+## Workstation setup
 
 ```bash
-sudo dnf install -y epel-release s3fs-fuse
-scripts/mount.sh   # mounts at ~/s3-backups using ~/.passwd-s3fs
+scripts/setup-workstation.sh
 ```
+
+Installs `s3fs-fuse`, creates `~/.passwd-s3fs` from a fresh access key for the `workstation-s3fs` user (using the `personal-workstation-backups` AWS profile), and installs a systemd user service that mounts the bucket at `~/s3-backups` on boot. Re-running is safe. Check status with `systemctl --user status s3-backups`.
+
+`scripts/mount.sh` is a manual one-off mount if you don't want the service.
