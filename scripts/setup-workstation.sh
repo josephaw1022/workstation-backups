@@ -23,6 +23,11 @@ export AWS_PAGER=""
 
 log() { printf '==> %s\n' "$*"; }
 
+if [[ $EUID -eq 0 ]]; then
+  echo "Run this as your normal user, not with sudo (it calls sudo itself for the package install)." >&2
+  exit 1
+fi
+
 if [[ "${1:-}" != "--skip-install" ]]; then
   if ! command -v s3fs >/dev/null; then
     log "Installing s3fs-fuse"
